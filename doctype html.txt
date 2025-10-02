@@ -1,0 +1,204 @@
+!doctype html
+html lang=pt-BR
+head
+  meta charset=utf-8 
+  meta name=viewport content=width=device-width, initial-scale=1 
+  titlePadaria - Cardápiotitle
+  style
+    root{ --bg#fff8f0; --card#fff; --accent#c84b31; --muted#6b6b6b; --glass rgba(255,255,255,0.75)}
+    {box-sizingborder-box;font-family Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial}
+    body{margin0;backgroundlinear-gradient(180deg,#fff8f0 0%, #fff3e6 100%);color#333}
+    header{displayflex;align-itemscenter;justify-contentspace-between;padding18px 28px;border-bottom1px solid rgba(0,0,0,0.05);backdrop-filter blur(4px)}
+    .brand{displayflex;align-itemscenter;gap14px}
+    .logo{width56px;height56px;border-radius12px;backgroundlinear-gradient(135deg,#ffd6b6,#ffb89e);displayflex;align-itemscenter;justify-contentcenter;font-weight700;color#fff;font-size18px;box-shadow0 6px 18px rgba(200,75,49,0.14)}
+    nav{displayflex;gap12px}
+    nav button{backgroundtransparent;border0;padding8px 12px;border-radius8px;font-weight600;colorvar(--muted);cursorpointer}
+    nav button.active{backgroundvar(--accent);colorwhite;box-shadow0 6px 18px rgba(200,75,49,0.14)}
+
+    main{max-width1100px;margin28px auto;padding18px}
+    .hero{displaygrid;grid-template-columns1fr 360px;gap20px;margin-bottom22px}
+    .hero-card{backgroundvar(--card);border-radius16px;padding22px;box-shadow0 10px 30px rgba(0,0,0,0.06)}
+    .hero h1{margin0;font-size28px;colorvar(--accent)}
+    .search{margin-top12px;displayflex;gap8px}
+    .search input{flex1;padding12px 14px;border-radius10px;border1px solid #eee}
+    .tabs{displayflex;gap8px;margin-top14px}
+    .tab{padding8px 12px;border-radius999px;border1px solid #f0e0d8;backgroundtransparent;cursorpointer}
+
+     grid menu 
+    .menu-grid{displaygrid;grid-template-columnsrepeat(2,1fr);gap18px}
+    @media (max-width900px){.hero{grid-template-columns1fr} .menu-grid{grid-template-columns1fr}}
+
+    .category{backgroundvar(--card);padding16px;border-radius12px;box-shadow0 6px 20px rgba(0,0,0,0.04)}
+    .category h2{margin0 0 10px 0;colorvar(--accent)}
+    .item{displayflex;align-itemscenter;justify-contentspace-between;padding10px 8px;border-radius8px}
+    .item + .item{border-top1px dashed #f2e6de}
+    .item .left{displayflex;gap12px;align-itemscenter}
+    .badge{background#fff3f0;border1px solid rgba(200,75,49,0.08);padding6px 10px;border-radius8px;font-weight700}
+    .small{font-size13px;colorvar(--muted)}
+
+     highlights column 
+    .side {displayflex;flex-directioncolumn;gap16px}
+    .card-small{padding14px;border-radius12px;backgroundlinear-gradient(180deg,#fff,#fff8f2);box-shadow0 8px 22px rgba(0,0,0,0.04)}
+    .price-big{font-size22px;font-weight800;colorvar(--accent)}
+
+    footer{max-width1100px;margin20px auto;padding18px;colorvar(--muted);font-size14px;text-aligncenter}
+
+     utility 
+    .pill{displayinline-block;padding6px 10px;border-radius999px;background#fff2e9;border1px solid rgba(200,75,49,0.06);font-weight700}
+
+     view modes 
+    .grid-view .menu-grid{grid-template-columnsrepeat(2,1fr)}
+    .list-view .menu-grid{grid-template-columns1fr}
+
+     nice animation 
+    .fade{transitionall 220ms cubic-bezier(.2,.9,.2,1)}
+  style
+head
+body
+  header
+    div class=brand
+      div class=logoPADdiv
+      div
+        div style=font-weight800;color#222Padaria do Bairrodiv
+        div style=font-size13px;colorvar(--muted)Produtos fresquinhos todos os diasdiv
+      div
+    div
+    nav
+      button class=activeCardápiobutton
+      buttonQuem somosbutton
+      buttonContatobutton
+    nav
+  header
+
+  main
+    div class=hero
+      div class=hero-card
+        h1Cardápio — Delícias da padariah1
+        p class=smallPreços e itens listados abaixo. Toque nas categorias para filtrar. Você pode alternar entre visualização em grade ou lista.p
+        div class=search
+          input id=search placeholder=Buscar pães, bolos, bebidas... 
+          button id=toggleView class=pillVer Gradebutton
+        div
+
+        div class=tabs fade style=margin-top14px;
+          button class=tab data-cat=allTodosbutton
+          button class=tab data-cat=paesPãesbutton
+          button class=tab data-cat=bolosBolos & Fatiasbutton
+          button class=tab data-cat=docesDocesbutton
+          button class=tab data-cat=bebidasBebidasbutton
+        div
+
+      div
+
+      aside class=side
+        div class=card-small
+          div style=displayflex;justify-contentspace-between;align-itemscenter
+            div
+              div class=smallPromoção do diadiv
+              div class=price-bigPão de sal — R$0,50div
+            div
+            div style=text-alignright
+              div class=smallEntrega rápidadiv
+              div class=pillFrescodiv
+            div
+          div
+        div
+
+        div class=card-small
+          div style=font-weight700Informaçõesdiv
+          div class=small style=margin-top8px;Aberto todos os dias. Aceitamos pagamentos em dinheiro e cartão. Faça seu pedido por telefone ou venha nos visitar.div
+          div class=small style=margin-top8px;📍 Rua Alfredo de Melo, nº 200div
+          div class=small📞 (55) 11 99481-1831div
+        div
+      aside
+    div
+
+    section id=menu class=grid-view
+      div class=menu-grid
+        !-- Pães --
+        div class=category data-category=paes
+          h2Pãesh2
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fff7f3;displayflex;align-itemscenter;justify-contentcenter;font-weight700PSdivdivdiv style=font-weight700Pão de saldivdiv class=smallTradicionaldivdivdivdiv class=badgeR$ 0,50divdiv
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fff7f3;displayflex;align-itemscenter;justify-contentcenter;font-weight700PLdivdivdiv style=font-weight700Pão de leitedivdiv class=smallMacio e docedivdivdivdiv class=badgeR$ 0,50divdiv
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fff7f3;displayflex;align-itemscenter;justify-contentcenter;font-weight700PQdivdivdiv style=font-weight700Pão de queijodivdiv class=smallSabor caseirodivdivdivdiv class=badgeR$ 0,50divdiv
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fff7f3;displayflex;align-itemscenter;justify-contentcenter;font-weight700PDdivdivdiv style=font-weight700Pão doci com côcodivdiv class=smallDoce com cocodivdivdivdiv class=badgeR$ 1,00divdiv
+        div
+
+        !-- Bolos & Fatias --
+        div class=category data-category=bolos
+          h2Bolos & Fatiash2
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fffaf6;displayflex;align-itemscenter;justify-contentcenter;font-weight700BPdivdivdiv style=font-weight700Bolo de cenouradivdiv class=smallInteirodivdivdivdiv class=badgeR$ 15,00divdiv
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fffaf6;displayflex;align-itemscenter;justify-contentcenter;font-weight700BMdivdivdiv style=font-weight700Bolo de mandiocadivdiv class=smallFatiasdivdivdivdiv class=badgeR$ 4,00divdiv
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fffaf6;displayflex;align-itemscenter;justify-contentcenter;font-weight700BPdivdivdiv style=font-weight700Baola de pretinhodivdiv class=smallFatiasdivdivdivdiv class=badgeR$ 8,00divdiv
+        div
+
+        !-- Doces --
+        div class=category data-category=doces
+          h2Docesh2
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#fff9f7;displayflex;align-itemscenter;justify-contentcenter;font-weight700BDdivdivdiv style=font-weight700Doces variadosdivdiv class=smallPequenas porçõesdivdivdivdiv class=badgeConsultedivdiv
+        div
+
+        !-- Bebidas --
+        div class=category data-category=bebidas
+          h2Bebidash2
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#eef9ff;displayflex;align-itemscenter;justify-contentcenter;font-weight700DDdivdivdiv style=font-weight700Dolly grandedivdiv class=smallRefrigerantedivdivdivdiv class=badgeR$ 8,00divdiv
+          div class=itemdiv class=leftdiv style=width44px;height44px;border-radius8px;background#eef9ff;displayflex;align-itemscenter;justify-contentcenter;font-weight700MCdivdivdiv style=font-weight700Mucisdivdiv class=small(item informado pelo cliente)divdivdivdiv class=badgeR$ 3,00divdiv
+        div
+
+      div
+    section
+
+  main
+  footer© Padaria do Bairro — Todos os direitos reservados • 📍 Rua Alfredo de Melo, nº 200 • 📞 (55) 11 99481-1831footer
+
+  script
+     Basic interactivity tabs, search, view toggle
+    const tabs = document.querySelectorAll('.tab');
+    const categories = document.querySelectorAll('.category');
+    const search = document.getElementById('search');
+    const toggle = document.getElementById('toggleView');
+    const menuSection = document.getElementById('menu');
+
+    tabs.forEach(t= t.addEventListener('click', ()={
+      tabs.forEach(x=x.classList.remove('tab-active'));
+      t.classList.add('tab-active');
+      const cat = t.getAttribute('data-cat');
+      filterBy(cat, search.value.trim().toLowerCase());
+    }));
+
+    function filterBy(cat, q){
+      categories.forEach(c={
+        const matchesCat = (cat==='all')  (c.dataset.category === cat);
+         hide entire category if not selected
+        if(!matchesCat){ c.style.display='none'; return; }
+        c.style.display='block';
+         filter items within category by search query
+        const items = c.querySelectorAll('.item');
+        items.forEach(it={
+          const text = it.innerText.toLowerCase();
+          it.style.display = (!q  text.includes(q))  'flex'  'none';
+        });
+      });
+    }
+
+    search.addEventListener('input', ()={
+       find active tab
+      const active = [...tabs].find(t=t.classList.contains('tab-active'));
+      const cat = active  active.getAttribute('data-cat')  'all';
+      filterBy(cat, search.value.trim().toLowerCase());
+    });
+
+     init set Todos active
+    document.querySelector('.tab[data-cat=all]').classList.add('tab-active');
+
+     toggle view
+    let isGrid=true;
+    toggle.addEventListener('click', ()={
+      isGrid = !isGrid;
+      menuSection.className = isGrid  'grid-view'  'list-view';
+      toggle.textContent = isGrid  'Ver Grade'  'Ver Lista';
+    });
+
+  script
+body
+html
